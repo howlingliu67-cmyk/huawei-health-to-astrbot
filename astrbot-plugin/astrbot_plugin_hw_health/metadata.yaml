@@ -1,0 +1,6 @@
+name: "astrbot_plugin_hw_health"
+display_name: "华为健康数据同步 (HW Health Sync)"
+author: "QianNong"
+version: "v0.1.0"
+desc: "接收手机转发器上报的步数/心率/血氧/睡眠（含小睡）数据，SQLite 幂等入库，并定时推送指标摘要到指定会话。"
+astrbot_version: ">=4.8.0"

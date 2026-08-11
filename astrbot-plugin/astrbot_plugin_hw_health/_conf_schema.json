@@ -1,0 +1,32 @@
+{
+    "ingest_token": {
+        "description": "上报鉴权 Token",
+        "type": "string",
+        "default": "CHANGE_ME",
+        "hint": "需与手机端 Config.kt 中的 TOKEN 一致"
+    },
+    "port": {
+        "description": "上报接收端口",
+        "type": "int",
+        "default": 19812,
+        "hint": "手机通过 http://<PC局域网IP>:19812/api/ingest 上报"
+    },
+    "umo": {
+        "description": "推送目标会话 UMO",
+        "type": "string",
+        "default": "",
+        "hint": "格式如 default:FriendMessage:123456789；可在聊天中向机器人发送 /sid 获取"
+    },
+    "nap_max_ms": {
+        "description": "小睡判定阈值（毫秒）",
+        "type": "int",
+        "default": 7200000,
+        "hint": "睡眠会话时长小于该值记为小睡，默认 2 小时"
+    },
+    "inject_template": {
+        "description": "注入提示词文案模板",
+        "type": "string",
+        "default": "[当前健康状态,你可以根据当前的用户生理状态并参考你的人格和上下文来判断是否要在输出的提示词中进行个性化改动] {summary}",
+        "hint": "每次对话都会在 system prompt 前插入此文案，{summary} 会被替换为健康摘要；可自定义措辞，保留 {summary} 即可"
+    }
+}

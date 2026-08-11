@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">华为健康转发器</string>
+    <string name="status_default">未启动。点击下方按钮授权 Health Connect 并启动 10 分钟同步。</string>
+    <string name="btn_start">授权并启动</string>
+</resources>
