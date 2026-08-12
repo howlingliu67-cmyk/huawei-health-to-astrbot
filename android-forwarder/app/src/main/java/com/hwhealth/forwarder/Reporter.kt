@@ -39,19 +39,30 @@ class Reporter(private val context: Context) {
     }
 
     private suspend fun post(p: Payload): Boolean = withContext(Dispatchers.IO) {
+        val url = AppConfig.serverUrl(context)
+        ConnectionStatus.server = url
         try {
-            val conn = URL(Config.SERVER_URL).openConnection() as HttpURLConnection
+            val conn = URL(url).openConnection() as HttpURLConnection
             conn.requestMethod = "POST"
             conn.connectTimeout = 10_000
             conn.readTimeout = 10_000
             conn.doOutput = true
             conn.setRequestProperty("Content-Type", "application/json")
-            conn.setRequestProperty("X-Token", Config.TOKEN)
+            conn.setRequestProperty("X-Token", AppConfig.token(context))
             conn.outputStream.use { it.write(p.toJson().toByteArray()) }
             val code = conn.responseCode
             conn.disconnect()
-            code in 200..299
+            val ok = code in 200..299
+            ConnectionStatus.connected = ok
+            if (ok) {
+                ConnectionStatus.lastOkTs = System.currentTimeMillis()
+            } else {
+                ConnectionStatus.lastError = "HTTP $code"
+            }
+            ok
         } catch (e: Exception) {
+            ConnectionStatus.connected = false
+            ConnectionStatus.lastError = e.message ?: "网络错误"
             android.util.Log.w(TAG, "post failed: ${e.message}")
             false
         }

@@ -58,9 +58,28 @@ class SyncService : Service() {
             val reader = HealthReader(this)
             val payload = reader.read()
             Reporter(this).report(payload)
+            updateNotification()
         } catch (e: Exception) {
             android.util.Log.e("SyncService", "sync failed", e)
         }
+    }
+
+    private fun updateNotification() {
+        val text = if (ConnectionStatus.connected) {
+            "已连接：${ConnectionStatus.server}"
+        } else {
+            "未连接：${ConnectionStatus.lastError}"
+        }
+        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        nm.notify(
+            1,
+            Notification.Builder(this, Config.CHANNEL_ID)
+                .setContentTitle("华为健康转发器")
+                .setContentText(text)
+                .setSmallIcon(android.R.drawable.stat_notify_sync)
+                .setOngoing(true)
+                .build(),
+        )
     }
 
     private fun createChannel() {
